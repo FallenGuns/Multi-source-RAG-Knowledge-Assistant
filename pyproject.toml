@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-knowledge-assistant"
+version = "0.1.0"
+description = "Multi-source RAG Knowledge Assistant with hybrid retrieval, reranking, citations, answer evaluation, and RAGAS-style metrics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Your Name"}]
+keywords = ["rag", "agent", "bm25", "embeddings", "reranker", "citations", "ragas"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0.0"]
+html = ["beautifulsoup4>=4.12.0"]
+docx = ["python-docx>=1.1.0"]
+all = ["pypdf>=4.0.0", "beautifulsoup4>=4.12.0", "python-docx>=1.1.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+rag-assistant = "rag_knowledge_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
